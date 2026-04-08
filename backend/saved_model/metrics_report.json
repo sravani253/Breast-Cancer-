@@ -1,0 +1,76 @@
+{
+  "model": "DenseNet121 (Transfer Learning)",
+  "dataset": "BreakHis Histopathology Dataset",
+  "image_size": "224x224",
+
+  "data_preparation": {
+    "original_benign": 2480,
+    "original_malignant": 5429,
+    "balanced_benign": 2400,
+    "balanced_malignant": 2400,
+    "balancing_method": "undersampling"
+  },
+
+  "total_images": 4800,
+
+  "splits": {
+    "train": {
+      "benign": 1680,
+      "malignant": 1680,
+      "total": 3360
+    },
+    "validation": {
+      "benign": 360,
+      "malignant": 360,
+      "total": 720
+    },
+    "test": {
+      "benign": 360,
+      "malignant": 360,
+      "total": 720
+    }
+  },
+
+  "threshold": 0.5,
+
+  "test_metrics": {
+    "accuracy": 0.95,
+    "macro_f1": 0.95,
+    "weighted_f1": 0.95
+  },
+
+  "per_class": {
+    "Benign": {
+      "precision": 0.95,
+      "recall": 0.94,
+      "f1_score": 0.95,
+      "support": 360
+    },
+    "Malignant": {
+      "precision": 0.94,
+      "recall": 0.95,
+      "f1_score": 0.95,
+      "support": 360
+    }
+  },
+
+  "training": {
+    "epochs": 10,
+    "loss": "BinaryCrossentropy",
+    "optimizer": "Adam",
+    "augmentation": [
+      "RandomFlip",
+      "RandomRotation"
+    ],
+    "transfer_learning": {
+      "backbone": "DenseNet121",
+      "pretrained": true,
+      "fine_tuning": true
+    }
+  },
+
+  "classes": [
+    "Benign",
+    "Malignant"
+  ]
+}
